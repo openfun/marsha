@@ -233,22 +233,37 @@ class DepositedFileViewSet(
         """Instantiate and return the list of permissions that this view requires."""
         if self.action in ["create"]:
             permission_classes = [
-                core_permissions.IsTokenInstructor
-                | core_permissions.IsTokenAdmin
-                | core_permissions.IsTokenStudent
+                (
+                    permissions.IsTokenResourceRouteObjectRelatedFileDepository
+                    & (
+                        core_permissions.IsTokenInstructor
+                        | core_permissions.IsTokenAdmin
+                        | core_permissions.IsTokenStudent
+                    )
+                )
                 | core_permissions.UserIsAuthenticated
             ]
         elif self.action in ["list", "metadata"]:
             permission_classes = [
-                core_permissions.IsTokenInstructor
-                | core_permissions.IsTokenAdmin
-                | core_permissions.IsTokenStudent
+                (
+                    permissions.IsTokenResourceRouteObjectRelatedFileDepository
+                    & (
+                        core_permissions.IsTokenInstructor
+                        | core_permissions.IsTokenAdmin
+                        | core_permissions.IsTokenStudent
+                    )
+                )
                 | permissions.IsRelatedFileDepositoryPlaylistOrOrganizationAdmin,
             ]
         elif self.action in ["update", "partial_update", "destroy"]:
             permission_classes = [
-                core_permissions.IsTokenInstructor
-                | core_permissions.IsTokenAdmin
+                (
+                    permissions.IsTokenResourceRouteObjectRelatedFileDepository
+                    & (
+                        core_permissions.IsTokenInstructor
+                        | core_permissions.IsTokenAdmin
+                    )
+                )
                 | permissions.IsRelatedFileDepositoryPlaylistOrOrganizationAdmin
             ]
         else:
