@@ -8,6 +8,10 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Security
+
+- Upgrade Node.js to 22.23.4 to fix a security vulnerability
+
 ## [5.12.7] - 2026-11-06
 
 ### Fixed

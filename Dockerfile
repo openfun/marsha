@@ -32,7 +32,7 @@ RUN mkdir /install && \
     pip install --prefix=/install .
 
 # ---- front-end builder image ----
-FROM node:20 AS front-builder
+FROM node:22.23.4 AS front-builder
 
 WORKDIR /app
 
@@ -61,7 +61,7 @@ RUN yarn compile-translations && \
     yarn workspace marsha run build --mode=production --output-path /app/marsha/static/js/build/lti_site/
 
 # ---- mails ----
-FROM node:20 AS mail-builder
+FROM node:22.23.4 AS mail-builder
 RUN mkdir -p /app/backend/marsha/core/templates/core/mail/html/ && \
     mkdir -p /app/backend/marsha/core/templates/core/mail/text/ && \
     mkdir -p /app/mail
