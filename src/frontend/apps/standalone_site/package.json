@@ -68,7 +68,7 @@
     "vite-tsconfig-paths": "5.1.4"
   },
   "volta": {
-    "node": "20.9.0",
+    "node": "22.23.4",
     "yarn": "1.22.22"
   }
 }

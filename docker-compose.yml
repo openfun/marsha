@@ -72,7 +72,7 @@ services:
       - env.d/peertube_runner
 
   webtorrent:
-    image: node:20
+    image: node:22.23.4
     environment:
       - APP_PORT=3000
       - JWT_SIGNING_KEY=ThisIsAnExampleKeyForDevPurposeOnly
@@ -114,13 +114,13 @@ services:
     working_dir: /app
 
   node:
-    image: node:20
+    image: node:22.23.4
     volumes:
       - ".:/app"
     working_dir: /app/src/frontend
 
   mail-generator:
-    image: node:20
+    image: node:22.23.4
     volumes:
       - ".:/app"
     working_dir: /app/src/mail
