@@ -11,6 +11,7 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 ### Security
 
 - Upgrade Node.js to 22.23.4 to fix a security vulnerability
+- Upgrade Brotli to 1.2.1 to fix CVE-2026-111497
 
 ## [5.12.7] - 2026-11-06
 
